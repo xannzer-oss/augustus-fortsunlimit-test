@@ -270,12 +270,8 @@ int formation_get_num_legions(void)
 
 int formation_get_max_legions(void)
 {
-    // Mars base bonus
-    if (building_monument_working(BUILDING_GRAND_TEMPLE_MARS)) {
-        return MAX_LEGIONS + 4;
-    } else {
-        return MAX_LEGIONS;
-    }
+    return 1000;
+}
 }
 
 int formation_for_legion(int legion_index)
