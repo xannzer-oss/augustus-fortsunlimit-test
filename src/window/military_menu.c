@@ -15,6 +15,7 @@
 #define MENU_Y_OFFSET 72
 #define MENU_ITEM_HEIGHT 24
 #define MENU_CLICK_MARGIN 20
+#define MAX_MENU_LEGIONS 30
 
 static struct {
     int active_buttons;
@@ -30,6 +31,30 @@ static generic_button menu_buttons[] = {
     {0, 72, 160, 24, button_menu_item, button_none, 4, 0},
     {0, 96, 160, 24, button_menu_item, button_none, 5, 0},
     {0, 120, 160, 24, button_menu_item, button_none, 6, 0},
+    {0, 144, 160, 24, button_menu_item, button_none, 7, 0},
+    {0, 168, 160, 24, button_menu_item, button_none, 8, 0},
+    {0, 192, 160, 24, button_menu_item, button_none, 9, 0},
+    {0, 216, 160, 24, button_menu_item, button_none, 10, 0},
+    {0, 240, 160, 24, button_menu_item, button_none, 11, 0},
+    {0, 264, 160, 24, button_menu_item, button_none, 12, 0},
+    {0, 288, 160, 24, button_menu_item, button_none, 13, 0},
+    {0, 312, 160, 24, button_menu_item, button_none, 14, 0},
+    {0, 336, 160, 24, button_menu_item, button_none, 15, 0},
+    {0, 360, 160, 24, button_menu_item, button_none, 16, 0},
+    {0, 384, 160, 24, button_menu_item, button_none, 17, 0},
+    {0, 408, 160, 24, button_menu_item, button_none, 18, 0},
+    {0, 432, 160, 24, button_menu_item, button_none, 19, 0},
+    {0, 456, 160, 24, button_menu_item, button_none, 20, 0},
+    {0, 480, 160, 24, button_menu_item, button_none, 21, 0},
+    {0, 504, 160, 24, button_menu_item, button_none, 22, 0},
+    {0, 528, 160, 24, button_menu_item, button_none, 23, 0},
+    {0, 552, 160, 24, button_menu_item, button_none, 24, 0},
+    {0, 576, 160, 24, button_menu_item, button_none, 25, 0},
+    {0, 600, 160, 24, button_menu_item, button_none, 26, 0},
+    {0, 624, 160, 24, button_menu_item, button_none, 27, 0},
+    {0, 648, 160, 24, button_menu_item, button_none, 28, 0},
+    {0, 672, 160, 24, button_menu_item, button_none, 29, 0},
+    {0, 696, 160, 24, button_menu_item, button_none, 30, 0},
 };
 
 static int get_sidebar_x_offset(void)
@@ -37,6 +62,20 @@ static int get_sidebar_x_offset(void)
     int view_x, view_y, view_width, view_height;
     city_view_get_viewport(&view_x, &view_y, &view_width, &view_height);
     return view_x + view_width;
+}
+
+static int get_max_menu_items(void)
+{
+    int view_x, view_y, view_width, view_height;
+    city_view_get_viewport(&view_x, &view_y, &view_width, &view_height);
+    int max_items = (view_height - MENU_Y_OFFSET) / MENU_ITEM_HEIGHT;
+    if (max_items > MAX_MENU_LEGIONS) {
+        max_items = MAX_MENU_LEGIONS;
+    }
+    if (max_items < 1) {
+        max_items = 1;
+    }
+    return max_items;
 }
 
 static void draw_background(void)
@@ -48,6 +87,10 @@ static void draw_foreground(void)
 {
     window_city_draw();
     int num_legions = formation_get_num_legions();
+    int max_items = get_max_menu_items();
+    if (num_legions > max_items) {
+        num_legions = max_items;
+    }
     int x_offset = get_sidebar_x_offset();
 
     for (int i = 0; i < num_legions; i++) {
