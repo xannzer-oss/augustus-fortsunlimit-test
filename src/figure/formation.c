@@ -272,7 +272,6 @@ int formation_get_max_legions(void)
 {
     return 1000;
 }
-}
 
 int formation_for_legion(int legion_index)
 {
